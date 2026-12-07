@@ -1,4 +1,4 @@
-﻿namespace GameFramework.Events
+namespace GameFramework.Events
 {
     /// <summary>
     /// Events on global event bus should inherit from this class.
@@ -18,4 +18,19 @@
     /// Fired when the list of actors in the game state changes (e.g., a new actor is spawned, an actor is destroyed, or an actor's state changes in a way that affects its presence in the list).
     /// </summary>
     public sealed class OnActorsListChanges : GlobalEvents { }
+
+    /// <summary>
+    /// Fired on the server when a world snapshot restore begins.
+    /// Systems can pause gameplay input, AI, or timers until <see cref="OnWorldRestoredEvent"/> fires.
+    /// </summary>
+    public sealed class OnWorldRestoreStartedEvent : GlobalEvents { }
+
+    /// <summary>
+    /// Fired on the server once a world snapshot restore (including Pass 2 reference linking) has completed.
+    /// </summary>
+    public sealed class OnWorldRestoredEvent : GlobalEvents
+    {
+        public bool Succeeded { get; }
+        public OnWorldRestoredEvent(bool succeeded = true) => Succeeded = succeeded;
+    }
 }
