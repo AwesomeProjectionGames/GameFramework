@@ -18,11 +18,6 @@ namespace GameFramework
         IEnumerable<IController> Controllers { get; }
         IEnumerable<IActor> Actors { get; }
         IReadOnlyDictionary<string, IActor> ActorsById { get; }
-        /// <summary>
-        /// True while a world savegame restore is actively replicating state from the server.
-        /// Components can check this on clients to snap visuals/audio silently instead of playing live transitions.
-        /// </summary>
-        bool IsRestoring { get; }
         event Action OnControllersChanged;
         event Action OnActorsChanged;
 

@@ -52,4 +52,18 @@ namespace GameFramework.Events
 
         public void MarkSpawnHandled() => SpawnHandled = true;
     }
+
+    /// <summary>
+    /// Fired on the server immediately before a disconnecting player's controller unpossesses and despawns its primary body.
+    /// Listeners (such as world persistence) can capture the player's state before cleanup.
+    /// </summary>
+    public sealed class OnPlayerDisconnectingEvent : GlobalEvents
+    {
+        public IController Controller { get; }
+
+        public OnPlayerDisconnectingEvent(IController controller)
+        {
+            Controller = controller;
+        }
+    }
 }
