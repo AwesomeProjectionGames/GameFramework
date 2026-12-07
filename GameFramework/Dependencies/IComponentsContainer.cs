@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using System;
 using System.Collections.Generic;
@@ -45,5 +45,10 @@ namespace GameFramework.Dependencies
         /// <typeparam name="T">A type (implements IActorComponent or a mono behavior for example)</typeparam>
         /// <returns>>Return all components of type T if they exist, otherwise an empty array.</returns>
         public IReadOnlyList<T> GetComponents<T>();
+
+        /// <summary>
+        /// Returns all distinct components registered in this container.
+        /// </summary>
+        public IReadOnlyList<object> GetAllComponents();
     }
 }

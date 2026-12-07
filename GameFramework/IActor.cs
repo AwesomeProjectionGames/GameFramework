@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using System;
 using GameFramework.Identification;
@@ -51,5 +51,12 @@ namespace GameFramework
         /// Look at UnpossessPawn of IController if you want to unpossess a pawn.
         /// </summary>
         void RemoveOwner();
+
+        /// <summary>
+        /// Attempts to change the actor's UUID if permitted (e.g. on the server).
+        /// </summary>
+        /// <param name="newUUID">The new UUID to assign.</param>
+        /// <returns>True if the UUID change was applied or scheduled; otherwise false.</returns>
+        bool TryToChangeUUID(string newUUID);
     }
 }

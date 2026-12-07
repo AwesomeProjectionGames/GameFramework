@@ -5,7 +5,7 @@ using System;
 namespace GameFramework.Dependencies
 {
     /// <summary>
-    /// Assigns a stable persistence key to an <see cref="ISerializedObject"/> implementation,
+    /// Assigns a stable persistence key to a component declaring <see cref="GameFramework.Persistence.IPersistentField"/>s,
     /// decoupled from its C# class name and namespace so renaming or moving the type does not
     /// orphan existing savegame data.
     /// </summary>

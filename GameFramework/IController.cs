@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using UnityEngine;
 
@@ -35,6 +35,27 @@ namespace GameFramework
         /// Generally, this will be the SpectateController for every player controller (if split screen) or a full screen SpectateController.
         /// </summary>
         ISpectateController? SpectateController { get; set; }
+
+        /// <summary>
+        /// Stable persistent player identifier (independent of ephemeral network ClientId), used as key in savegames.
+        /// </summary>
+        string PlayerKey { get; }
+
+        /// <summary>
+        /// The primary physical body (pawn) associated with this controller for persistence and respawn tracking.
+        /// It's like the default pawn spawned with the controller. It should be the only Pawn that should disapear when the player disconnect.
+        /// </summary>
+        IPawn? PrimaryBody { get; }
+
+        /// <summary>
+        /// Assigns the persistent <see cref="PlayerKey"/> for this controller (server-authoritative).
+        /// </summary>
+        void SetPlayerKey(string playerKey);
+
+        /// <summary>
+        /// Sets the primary physical body associated with this controller.
+        /// </summary>
+        void SetPrimaryBody(IPawn? body);
 
         /// <summary>
         /// Possesses the specified actor, transferring control to this controller.

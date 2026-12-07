@@ -33,4 +33,23 @@ namespace GameFramework.Events
         public bool Succeeded { get; }
         public OnWorldRestoredEvent(bool succeeded = true) => Succeeded = succeeded;
     }
+
+    /// <summary>
+    /// Fired on the server when a player controller has been created and assigned its <see cref="PlayerKey"/>.
+    /// Listeners (such as world persistence) can consume the default pawn spawn by calling <see cref="MarkSpawnHandled"/>.
+    /// </summary>
+    public sealed class OnPlayerControllerCreatedEvent : GlobalEvents
+    {
+        public IController Controller { get; }
+        public string PlayerKey { get; }
+        public bool SpawnHandled { get; private set; }
+
+        public OnPlayerControllerCreatedEvent(IController controller, string playerKey)
+        {
+            Controller = controller;
+            PlayerKey = playerKey;
+        }
+
+        public void MarkSpawnHandled() => SpawnHandled = true;
+    }
 }
