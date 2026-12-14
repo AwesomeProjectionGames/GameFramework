@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 namespace GameFramework
 {
@@ -33,12 +33,17 @@ namespace GameFramework
         {
             if (IsSpectating)
             {
-                return;
+                if (ReferenceEquals(SpectateController, controller))
+                {
+                    return;
+                }
+                StopSpectating();
             }
 
             if (controller.CurrentSpectate != this)
             {
                 controller.Spectate(this);
+                return;
             }
             
             SpectateController = controller;
