@@ -1,6 +1,7 @@
-﻿#nullable enable
+#nullable enable
 
 using GameFramework.Interaction;
+using UnityEngine;
 
 namespace InteractionSystem
 {
@@ -15,6 +16,12 @@ namespace InteractionSystem
         /// <param name="interactor">The interactor attempting to interact with the object.</param>
         /// <returns></returns>
         public bool IsInteractable(IInteractor interactor);
+
+        /// <summary>
+        /// Determines if the interactable object can be interacted with by the given interactor at the specified raycast hit.
+        /// Defaults to <see cref="IsInteractable(IInteractor)"/> for interactables that do not need hit details.
+        /// </summary>
+        public bool IsInteractable(IInteractor interactor, in RaycastHit hit) => IsInteractable(interactor);
         
         /// <summary>
         /// Text displayed when the interactor is close enough to interact with the object.
@@ -42,10 +49,22 @@ namespace InteractionSystem
         public void Interact(IInteractor interactor);
 
         /// <summary>
+        /// Method to handle interaction with the interactor at the specified raycast hit.
+        /// Defaults to <see cref="Interact(IInteractor)"/> for interactables that do not need hit details.
+        /// </summary>
+        public void Interact(IInteractor interactor, in RaycastHit hit) => Interact(interactor);
+
+        /// <summary>
         /// Method called when the interactor hovers over the interactable object.
         /// </summary>
         /// <param name="interactor">The interactor that is hovering over the object.</param>
         public void OnHover(IInteractor interactor);
+
+        /// <summary>
+        /// Method called when the interactor hovers over the interactable object at the specified raycast hit.
+        /// Defaults to <see cref="OnHover(IInteractor)"/> for interactables that do not need hit details.
+        /// </summary>
+        public void OnHover(IInteractor interactor, in RaycastHit hit) => OnHover(interactor);
 
         /// <summary>
         /// Method called when the interactor stops hovering over the interactable object.
